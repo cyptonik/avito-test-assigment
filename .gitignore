@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+cache/
+models/
+catboost_info/
+submission/*.csv
+submission/*.txt
+!submission/catboost_global_v4.csv
+!submission/catboost_global_v4-top10.txt
+!models/
+models/*
+!models/catboost_global_v4_full.cbm
+reports/*_predictions.npz
+
