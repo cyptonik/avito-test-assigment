@@ -1,4 +1,4 @@
-"""Full refit of a selected text experiment; output canonical finite test scores."""
+"""Train the ranking model on all training days and generate test scores."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from catboost import CatBoostRanker, Pool
 
-from text_experiment_features import append_score_features, score_names
+from text_features import append_score_features, score_names
 
 
 def sha(path):

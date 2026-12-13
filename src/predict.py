@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 from ranking import ROOT
-from predict_text_candidate import predict
+from model_inference import predict
 
 
 def main():

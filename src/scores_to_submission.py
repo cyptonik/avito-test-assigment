@@ -1,4 +1,4 @@
-"""Build and verify a new CSV/TXT answer from cluster_final_ranker.py scores."""
+"""Build and verify a new CSV/TXT answer from train_ranker.py scores."""
 import argparse
 import csv
 import hashlib

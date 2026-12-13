@@ -4,10 +4,10 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
-from text_experiment_features import append_score_features
+from text_features import append_score_features
 
 
-class TextExperimentTests(unittest.TestCase):
+class TextFeatureTests(unittest.TestCase):
     def test_ties_and_independent_searches(self):
         result = append_score_features(np.array([2., 2., 4., -3.]), np.array([3, 1]))
         np.testing.assert_allclose(result[:, 1], [.25, .25, 1., 0.])

@@ -1,4 +1,4 @@
-"""Reproduce a text candidate from fingerprinted model(s) and compact test scores."""
+"""Generate predictions from verified models and saved text scores."""
 import argparse
 import csv
 import hashlib
@@ -17,7 +17,7 @@ from pctr_features import prepare_pctr
 from prepare import prepare, load_cache
 from ranking import ROOT
 from reranker_snapshot import candidate_hash, prepare_test_snapshot
-from text_experiment_features import append_score_features, score_names
+from text_features import append_score_features, score_names
 
 
 def sha(path):
@@ -48,7 +48,7 @@ def predict(bundle_path, output, threads=4):
     bundle = json.loads(bundle_path.read_text())
     if bundle.get('normalize_within_search', False):
         raise ValueError('Expected the final model without ensemble normalization')
-    if bundle.get('feature_generator_sha256') != sha(ROOT/'src/text_experiment_features.py'):
+    if bundle.get('feature_generator_sha256') != sha(ROOT/'src/text_features.py'):
         raise ValueError('Text feature generator fingerprint mismatch')
     prepare('test')
     prepare_extra('test', 'lex_v2')

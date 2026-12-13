@@ -16,6 +16,19 @@ CatBoostRanker с YetiRank под NDCG@10. 1311 деревьев, глубина
 
 Обучение на выдачах с действиями за дни 0–4 (31 292 выдачи, 1 052 596 строк). Статистики считаются по всем показам, для train и test отдельно. `target` в них не участвует
 
+## Где это в коде
+
+| Часть | Файлы в `src/` |
+|---|---|
+| 77 базовых признаков | `features.py`, `extra_features.py` |
+| 19 статистик | `global_features.py`, `pctr_features.py` |
+| BGE | `gpu_reranker.py` считает оценки, `reranker_features.py` делает признаки |
+| USER | `gpu_embeddings.py` считает близость, `text_features.py` делает признаки |
+| обучение финальной модели | `train_ranker.py` |
+| проверка по дням | `validate_ranker.py` |
+| прогноз | `predict.py`, `model_inference.py` |
+| метрика | `ranking.py` |
+
 ## Проверка
 
 | Обучение | Проверка | NDCG@10 |

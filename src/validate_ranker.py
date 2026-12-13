@@ -1,4 +1,4 @@
-"""Fit one bounded CPU experiment from fingerprinted standalone matrices."""
+"""Train and validate a ranking model on held-out days."""
 import argparse
 import hashlib
 import json
@@ -11,7 +11,7 @@ import pandas as pd
 from catboost import CatBoostRanker, Pool
 
 from ranking import grouped_ndcg
-from text_experiment_features import append_score_features, score_names
+from text_features import append_score_features, score_names
 
 
 def sha(path):

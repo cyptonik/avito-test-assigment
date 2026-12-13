@@ -44,7 +44,7 @@ cp cache/reranker_v7/text_v10/user_cosine.npy cache/reranker_v7/text_v10/user_re
 Конфиг тот же, только имя другое, чтобы не затереть готовую модель
 
 ```bash
-cache/reranker_v7/text_v10/.venv/bin/python src/cluster_final_ranker.py --directory cache/text_v10 --config reports/experiments/text_v10/reproduce_config.json
+cache/reranker_v7/text_v10/.venv/bin/python src/train_ranker.py --directory cache/text_v10 --config reports/experiments/text_v10/reproduce_config.json
 ```
 
 Модель, отчёт и скоры test в `cache/text_v10/results/`
@@ -64,4 +64,4 @@ cache/reranker_v7/text_v10/.venv/bin/python src/cluster_final_ranker.py --direct
 
 ## Проверка по дням
 
-`src/prepare_reranker.py --validation-day 3` (и `4`), потом `src/export_embedding_inputs.py` и `src/cluster_ranker_experiment.py`. Конфиги лежат в поле `validation` [отчёта модели](reports/experiments/text_v10/catboost_user_trees_v12.json)
+`src/prepare_reranker.py --validation-day 3` (и `4`), потом `src/export_embedding_inputs.py` и `src/validate_ranker.py`. Конфиги лежат в поле `validation` [отчёта модели](reports/experiments/text_v10/catboost_user_trees_v12.json)
