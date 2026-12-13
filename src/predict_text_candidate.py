@@ -6,9 +6,11 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from catboost import CatBoostRanker
 
 from extra_features import prepare_extra
+from features import CATEGORICAL
 from feature_cache import load_model_features
 from global_features import prepare_global
 from pctr_features import prepare_pctr
@@ -16,7 +18,6 @@ from prepare import prepare, load_cache
 from ranking import ROOT
 from reranker_snapshot import candidate_hash, prepare_test_snapshot
 from text_experiment_features import append_score_features, score_names
-from train import frame
 
 
 def sha(path):
@@ -24,20 +25,11 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
-def normalize_by_search(scores, sizes):
-    values = np.asarray(scores, dtype=np.float64).copy()
-    first = 0
-    for size in sizes:
-        last = first+int(size)
-        group = values[first:last]
-        group -= group.mean()
-        std = group.std()
-        if std > 0:
-            group /= std
-        first = last
-    if first != len(values) or not np.isfinite(values).all():
-        raise ValueError('Invalid ensemble score coverage')
-    return values
+def frame(x, names):
+    data = pd.DataFrame(x, columns=names, copy=False)
+    for name in CATEGORICAL:
+        data[name] = data[name].fillna(-1).astype(np.int32)
+    return data
 
 
 def main():
@@ -54,6 +46,8 @@ def predict(bundle_path, output, threads=4):
     if output.exists():
         raise FileExistsError(output)
     bundle = json.loads(bundle_path.read_text())
+    if bundle.get('normalize_within_search', False):
+        raise ValueError('Expected the final model without ensemble normalization')
     if bundle.get('feature_generator_sha256') != sha(ROOT/'src/text_experiment_features.py'):
         raise ValueError('Text feature generator fingerprint mismatch')
     prepare('test')
@@ -99,8 +93,6 @@ def predict(bundle_path, output, threads=4):
         for first in range(0, len(x), 20000):
             last = min(first+20000, len(x))
             prediction[first:last] = model.predict(frame(x[first:last, columns], expected_names), thread_count=threads)
-        if bundle.get('normalize_within_search', False):
-            prediction = normalize_by_search(prediction, groups['sizes'])
         scores += weight*prediction
     if not np.isfinite(scores).all():
         raise ValueError('Nonfinite predictions')

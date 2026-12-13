@@ -1,35 +1,31 @@
 # Ранжирование объявлений в поиске
 
-**NDCG@10 = 0.32490152** на платформе, 10 466 выдач с действиями.
-Финальная модель — `catboost_user_trees_v12`: CatBoostRanker, **102 признака,
-1311 деревьев**, замороженные BGE-реранкер и USER-bge-m3.
-Прирост к reranker_v7 — **+0.00096462**, к первой отправке — **+0.02933456**.
+Предсказываем `score` для пар `search_id, item_id`, чтобы объявления, которые откроют или по которым напишут продавцу, были выше.
 
-- [TXT для отправки](submission/catboost_user_trees_v12-top10.txt) — содержимое для поля ответа.
-- [Модель](models/catboost_user_trees_v12_full.cbm).
-- Текстовые оценки test: [BGE](models/reranker_v7_test_text.npz) и [USER](models/embedding_user_test_text.npz).
-- [Результат и контрольные суммы](reports/final_result.json).
-- [Устройство модели и команды](SOLUTION.md).
-- [Результаты экспериментов](EXPERIMENTS.md).
+NDCG@10 на платформе 0.32490 (10 466 выдач), первая отправка давала 0.29557.
 
-Для прогноза GPU не нужна. Положите исходный `test.csv.gz` в `data/`:
+## Запуск
+
+Python 3.14. Исходный `test.csv.gz` положите в `data/` без изменений.
+Команды выполняются из корня проекта; для готового прогноза достаточно CPU.
 
 ```bash
-python3 -m venv .venv
+python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python src/predict.py --output submission/reproduced.csv
 .venv/bin/python src/pack_submission.py submission/reproduced.csv --candidates data/test.csv.gz --output submission/reproduced-top10.txt
 .venv/bin/python src/verify_submission.py submission/reproduced.csv --candidates data/test.csv.gz --packed submission/reproduced-top10.txt
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
-Скрипт по умолчанию использует финальную модель и проверяет контрольные суммы.
-Большие CSV (около 70 МБ), исходные данные, окружения и кэши исключены из Git.
-CSV отправленной версии остаётся локально: `submission/catboost_user_trees_v12.csv`.
-Старые модели и ответы доступны в истории Git (коммит `2906526`).
-В рабочем каталоге оставлены только артефакты финальной версии; кэши удалены.
+Готовые файлы скрипт не перезаписывает, поэтому имена должны быть свободны.
 
-Главный прирост дали статистики pctr по показам объявления и текстовые признаки.
-Статистики используют всё окно, включая более поздние показы; в реальном времени
-они в таком виде недоступны. Подробности и ограничения — в SOLUTION.md.
-Отдельная серверная папка Avito удалена вместе с окружением и весами:
-[отчёт об очистке](reports/experiments/text_v10/server_cleanup.json).
+Текстовые оценки для test посчитаны заранее и лежат в `models/`. Для других данных их надо считать заново.
+
+Отправленный ответ: `submission/catboost_user_trees_v12-top10.txt`. Старые модели есть в истории git (коммит `2906526`).
+
+## Остальное
+
+- [SOLUTION.md](SOLUTION.md): признаки, проверка, ограничения
+- [REPRODUCE.md](REPRODUCE.md): переобучение
+- [EXPERIMENTS.md](EXPERIMENTS.md): что пробовали

@@ -6,7 +6,7 @@
     "user"
   ],
   "normalize_within_search": false,
-  "feature_generator_sha256": "9886aed5f81365bed88718ece418ccbde8bb8b265e1f04d39efcc7c8e3e9d59e",
+  "feature_generator_sha256": "de61e2ec3fa14fee9a13349f9632fc89b1a0fe16136f839320a8586ce4bd2c97",
   "models": [
     {
       "path": "models/catboost_user_trees_v12_full.cbm",

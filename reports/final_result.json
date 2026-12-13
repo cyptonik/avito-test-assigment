@@ -41,10 +41,7 @@
       "tracked": false
     }
   },
-  "known_user_submissions": 5,
-  "attempts_remaining_if_no_other_submissions": 2,
   "large_files_policy": "Generated CSV files exceed 50 MB and remain local/ignored; model, packed answer and compact text scores are tracked.",
-  "cluster_cleanup_record": "reports/experiments/text_v10/server_cleanup.json",
   "verification_record": "reports/experiments/text_v10/catboost_user_trees_v12_verification.json",
   "training_record": "reports/experiments/text_v10/catboost_user_trees_v12_training.json",
   "frozen_encoders": {
@@ -54,12 +51,5 @@
   "gpu_dependencies": [
     "reports/gpu_requirements.txt",
     "reports/experiments/text_v10/gpu_requirements.txt"
-  ],
-  "previous_platform_result": {
-    "model": "catboost_reranker_v7",
-    "ndcg10": 0.3239369,
-    "record": "reports/platform_result_reranker_v7.json",
-    "artifacts_available_in_git_commit": "2906526"
-  },
-  "workspace_cleanup_record": "reports/workspace_cleanup.json"
+  ]
 }

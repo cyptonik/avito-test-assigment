@@ -29,7 +29,7 @@
     },
     "bundle": {
       "path": "reports/experiments/text_v10/catboost_user_trees_v12.json",
-      "sha256": "3b7d549bc6177b64f00017d3754d8ea1465470ec43a8b2064d291db8c8b28e05",
+      "sha256": "477abb6c061e7e3fae3254635293fc6d0c6fb062dd630fdb31686665401746b7",
       "bytes": 2305
     }
   },

@@ -1,4 +1,4 @@
-"""Append aligned embedding similarities or out-of-fold neural scores."""
+"""Append frozen text similarity, its percentile and gap inside each search."""
 import numpy as np
 
 
@@ -25,20 +25,3 @@ def append_score_features(scores, sizes):
 
 def score_names(prefix):
     return [prefix+'_score', prefix+'_search_percentile', prefix+'_gap_best']
-
-
-def inner_day_splits(days, outer_day):
-    """For a clean outer day, exclude it from EVERY inner training set."""
-    days = np.asarray(days)
-    past = days < outer_day
-    if not past.any() or not (days == outer_day).any():
-        raise ValueError('Empty outer train or validation')
-    splits = []
-    for held in sorted(np.unique(days[past])):
-        fit = past & (days != held)
-        score = days == held
-        if not fit.any() or (fit & score).any() or (days[fit] >= outer_day).any():
-            raise ValueError('Leaking/empty inner fold')
-        splits.append((int(held), fit, score))
-    splits.append((int(outer_day), past, days == outer_day))
-    return splits
