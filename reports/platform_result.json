@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "model": "catboost_reranker_v7",
+  "status": "accepted",
+  "ndcg10": 0.3239369,
+  "active_searches": 10466,
+  "source": "Platform result pasted by the user",
+  "raw_result": "Правильно, молодец! NDCG@10 = 0.32393690 · выдач 10466",
+  "previous_model": "catboost_pctr_v5",
+  "previous_ndcg10": 0.31785663,
+  "absolute_gain": 0.00608027,
+  "relative_gain": 0.019128970190113836,
+  "known_user_submissions": 4,
+  "attempts_remaining_if_no_other_submissions": 3,
+  "packed_file": "submission/catboost_reranker_v7-top10.txt",
+  "packed_sha256": "2a565e88d4cc925f7619e16fd1f0e1c624261275927d60cb00337d798fd8a9a1",
+  "limitation": "Only aggregate hidden scores available; no paired significance estimate on hidden test."
+}

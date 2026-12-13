@@ -1,8 +1,0 @@
-{
-  "stage": "complete",
-  "updated_utc": "2026-12-12T23:05:29.473670+00:00",
-  "fixed_trees": 643,
-  "eligible_for_submission": true,
-  "comparison": "reports/experiments/pctr_v5/comparison.json",
-  "platform_submissions": 0
-}

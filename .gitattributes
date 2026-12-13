@@ -1,3 +1,4 @@
 models/*.cbm binary
+models/*.npz binary
 submission/*.csv -text -diff
 submission/*-top10.txt -text -diff

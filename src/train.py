@@ -68,6 +68,8 @@ def main():
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--validation-day', type=int, default=4)
     parser.add_argument('--extra', default=None)
+    parser.add_argument('--test-extra', default=None,
+                        help='Optional prediction cache distinct from the training feature cache')
     parser.add_argument('--fixed-iterations', action='store_true',
                         help='Keep exactly the requested number of trees; no validation-based stopping')
     parser.add_argument('--full', action='store_true')
@@ -144,7 +146,7 @@ def main():
         del train_pool, x, y
         gc.collect()
         output.parent.mkdir(exist_ok=True)
-        write_predictions(model, output, args.threads, args.extra)
+        write_predictions(model, output, args.threads, args.test_extra or args.extra)
 
 
 if __name__ == '__main__':

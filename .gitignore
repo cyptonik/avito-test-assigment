@@ -1,4 +1,5 @@
 .venv/
+.venv-gpu/
 __pycache__/
 *.pyc
 data/
@@ -7,14 +8,14 @@ models/
 catboost_info/
 submission/*.csv
 submission/*.txt
-!submission/catboost_global_v4.csv
-!submission/catboost_global_v4-top10.txt
-!submission/catboost_pctr_v5.csv
+# Generated CSVs exceed 50 MB: keep them locally, do not track them.
 !submission/catboost_pctr_v5-top10.txt
+!submission/catboost_reranker_v7-top10.txt
 !models/
 models/*
-!models/catboost_global_v4_full.cbm
 !models/catboost_pctr_v5_full.cbm
+!models/catboost_reranker_v7_full.cbm
+!models/reranker_v7_test_text.npz
 reports/*_predictions.npz
 reports/experiments/**/*.log
 reports/experiments/**/*.lock

@@ -1,0 +1,14 @@
+{
+  "model": "catboost_reranker_v7",
+  "rows": 979632,
+  "searches": 29368,
+  "csv_sha256": "324cd51be6237090d49dfe02cb1b7635dcd4fa9249da8844c7be386a46618b96",
+  "byte_identical": true,
+  "started_with_empty_cache": true,
+  "gpu_required": false,
+  "test_text_artifact": "models/reranker_v7_test_text.npz",
+  "command": ".venv/bin/python src/predict.py --output /tmp/avito-clean-reproduction.csv",
+  "temporary_copy_removed": true,
+  "generated_cache_removed": true,
+  "tests_passed": 20
+}
