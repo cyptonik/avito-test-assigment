@@ -8,14 +8,10 @@ models/
 catboost_info/
 submission/*.csv
 submission/*.txt
-# Generated CSVs exceed 50 MB: keep them locally, do not track them.
-!submission/catboost_pctr_v5-top10.txt
-!submission/catboost_reranker_v7-top10.txt
+# Generated submissions stay local; only the final packed answer is tracked.
 !submission/catboost_user_trees_v12-top10.txt
 !models/
 models/*
-!models/catboost_pctr_v5_full.cbm
-!models/catboost_reranker_v7_full.cbm
 !models/reranker_v7_test_text.npz
 !models/catboost_user_trees_v12_full.cbm
 !models/embedding_user_test_text.npz
@@ -25,3 +21,7 @@ reports/experiments/**/*.lock
 reports/experiments/**/process.json
 reports/experiments/**/*_predictions.npz
 
+# Files over 50,000,000 bytes. Git ignore patterns cannot filter by size.
+/data/train.csv.gz
+/data/test.csv.gz
+/submission/catboost_user_trees_v12.csv

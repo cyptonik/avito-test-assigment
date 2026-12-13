@@ -1,0 +1,118 @@
+{
+  "removed": [
+    {
+      "path": "cache",
+      "bytes": 8527515499
+    },
+    {
+      "path": "src/__pycache__",
+      "bytes": 217037
+    },
+    {
+      "path": "tests/__pycache__",
+      "bytes": 37723
+    },
+    {
+      "path": "models/catboost_pctr_v5_full.cbm",
+      "bytes": 750708
+    },
+    {
+      "path": "models/catboost_reranker_v7_full.cbm",
+      "bytes": 750708
+    },
+    {
+      "path": "submission/catboost_pctr_v5-top10.txt",
+      "bytes": 262187
+    },
+    {
+      "path": "submission/catboost_reranker_v7-top10.txt",
+      "bytes": 262219
+    },
+    {
+      "path": "submission/catboost_pctr_v5.csv",
+      "bytes": 69766761
+    },
+    {
+      "path": "submission/catboost_reranker_v7.csv",
+      "bytes": 69757572
+    },
+    {
+      "path": "submission/catboost_trees_v11.csv",
+      "bytes": 69694864
+    },
+    {
+      "path": "src/blend_text_experiments.py",
+      "bytes": 2240
+    },
+    {
+      "path": "src/gpu_embedding_head.py",
+      "bytes": 7757
+    },
+    {
+      "path": "reports/reproduction.json",
+      "bytes": 490
+    },
+    {
+      "path": "reports/training_full.json",
+      "bytes": 5694
+    },
+    {
+      "path": "reports/validation_day3.json",
+      "bytes": 5866
+    },
+    {
+      "path": "reports/validation_day4.json",
+      "bytes": 5867
+    },
+    {
+      "path": "reports/server_cleanup.json",
+      "bytes": 366
+    },
+    {
+      "path": "reports/experiments/text_v10/head_day3.json",
+      "bytes": 2637
+    },
+    {
+      "path": "reports/experiments/text_v10/head_day4.json",
+      "bytes": 3043
+    },
+    {
+      "path": "reports/experiments/text_v10/final_blend_comparison.json",
+      "bytes": 3051
+    }
+  ],
+  "removed_bytes": 8739052289,
+  "preserved": [
+    "final model and TXT",
+    "both frozen test text snapshots",
+    "raw train/test data",
+    "final local CSV (ignored)",
+    "CPU environment",
+    "training, validation, prediction and packing code"
+  ],
+  "large_files_threshold_bytes": 50000000,
+  "verification": {
+    "tests_passed": 24,
+    "cpu_prediction_started_with_empty_cache": true,
+    "cpu_csv_sha256": "8d2eb2f8597bf13a66b2383030d351352b07e8061f690a47dd4e1478045daad4",
+    "cpu_csv_byte_identical_to_submission": true,
+    "regenerated_cache_and_temporary_csv_removed": true
+  },
+  "retained_large_files": [
+    {
+      "path": "data/test.csv.gz",
+      "bytes": 59062323,
+      "ignored": true
+    },
+    {
+      "path": "data/train.csv.gz",
+      "bytes": 195562149,
+      "ignored": true
+    },
+    {
+      "path": "submission/catboost_user_trees_v12.csv",
+      "bytes": 69699986,
+      "ignored": true
+    }
+  ]
+}
