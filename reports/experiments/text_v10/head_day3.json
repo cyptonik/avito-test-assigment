@@ -1,0 +1,87 @@
+{
+  "outer_validation_day": 3,
+  "encoder": {
+    "model": "intfloat/multilingual-e5-large",
+    "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+    "pooling": "masked_mean",
+    "query_prefix": "query: ",
+    "title_prefix": "passage: ",
+    "normalization": "l2",
+    "probe_seconds": 1.4335712157189846,
+    "estimated_encoding_seconds": 220.94723866133927,
+    "query_embeddings_sha256": "cb823a725e1d438627bd679db9365f290d4c5f27effcabd0ef70ea28f8126daf",
+    "title_embeddings_sha256": "d5d7c7dc8e2ca195c5d4d586950a28f93219f6391334f471464f08cc08263997",
+    "cosine_sha256": "81847892eb46a55f4362d71d7a0936ab5fdcba51b319a1ceec55520482f892cf",
+    "full_seconds": 324.6662660576403
+  },
+  "labels_used": true,
+  "encoder_frozen": true,
+  "epochs": 1,
+  "learning_rate": 0.0003,
+  "batch_size": 2048,
+  "architecture": "E5 [q,t,abs(q-t),q*t] -> 128 -> 32 -> 3; dropout 0.15",
+  "target_classes": [
+    0,
+    1,
+    3
+  ],
+  "score": "P(target=1)+3*P(target=3)",
+  "selection_uses_outer_labels": false,
+  "folds": [
+    {
+      "train_rows": 414820,
+      "train_days": [
+        1,
+        2
+      ],
+      "train_seconds": 0.6938959918916225,
+      "seconds": 0.9560729712247849,
+      "mean_loss": 0.24433172600609915,
+      "weights_sha256": "3fe5a21ca45546dddca16806c597bc8d5060fad42e2e3d47a88e83dd0a43c823",
+      "score_day": 0,
+      "score_rows": 221231
+    },
+    {
+      "train_rows": 420313,
+      "train_days": [
+        0,
+        2
+      ],
+      "train_seconds": 0.3275308236479759,
+      "seconds": 0.41130898892879486,
+      "mean_loss": 0.24159822945745246,
+      "weights_sha256": "bbc759353a253efaf0951f83d8b1666c1ad58b7bcb77284a152b450826c3cf40",
+      "score_day": 1,
+      "score_rows": 215738
+    },
+    {
+      "train_rows": 436969,
+      "train_days": [
+        0,
+        1
+      ],
+      "train_seconds": 0.3408798575401306,
+      "seconds": 0.42417510971426964,
+      "mean_loss": 0.243071271576614,
+      "weights_sha256": "dab13156050b08cbd28cae845c0dc5c69112a25b89e580996cb0d335d95af0cc",
+      "score_day": 2,
+      "score_rows": 199082
+    },
+    {
+      "train_rows": 636051,
+      "train_days": [
+        0,
+        1,
+        2
+      ],
+      "train_seconds": 0.4943726733326912,
+      "seconds": 0.5812908038496971,
+      "mean_loss": 0.24038901067431717,
+      "weights_sha256": "2d5668ac52ad0133982d0cad483b74163ae6e74f0500a3dd73b242306d57dcd5",
+      "score_day": 3,
+      "score_rows": 201847
+    }
+  ],
+  "train_meta_sha256": "39680480a6dee6f08977942fd3bef15bdc192896fd34af4686e3b50fa0cdf3e7",
+  "scores_sha256": "a1292eb6e7536d0db26a4992109436c0d2074c012d2d8bac75e338e8eaec634c"
+}

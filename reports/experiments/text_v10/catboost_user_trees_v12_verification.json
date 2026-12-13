@@ -1,0 +1,37 @@
+{
+  "stage": "verified",
+  "candidates": 979632,
+  "searches": 29368,
+  "top_positions": 287393,
+  "trees": 1311,
+  "feature_count": 102,
+  "max_abs_score_difference_local_vs_cluster": 0.0,
+  "files": {
+    "csv": {
+      "path": "submission/catboost_user_trees_v12.csv",
+      "sha256": "8d2eb2f8597bf13a66b2383030d351352b07e8061f690a47dd4e1478045daad4",
+      "bytes": 69699986
+    },
+    "packed": {
+      "path": "submission/catboost_user_trees_v12-top10.txt",
+      "sha256": "0eed52230802b71fe709ae9dc28140c6216dded8142043d3419dccc8a484c892",
+      "bytes": 262259
+    },
+    "model": {
+      "path": "models/catboost_user_trees_v12_full.cbm",
+      "sha256": "2df38e38ef4d19b776ca4d742bfeafb13eeb5be1b01908332c33c0e091b60ba4",
+      "bytes": 1478228
+    },
+    "snapshot": {
+      "path": "models/embedding_user_test_text.npz",
+      "sha256": "31952edff3fbea5daafb20884561122ccf0ae5babb2d9c8b3c03039b967f4ca1",
+      "bytes": 3134429
+    },
+    "bundle": {
+      "path": "reports/experiments/text_v10/catboost_user_trees_v12.json",
+      "sha256": "3b7d549bc6177b64f00017d3754d8ea1465470ec43a8b2064d291db8c8b28e05",
+      "bytes": 2305
+    }
+  },
+  "platform_result": 0.32490152
+}

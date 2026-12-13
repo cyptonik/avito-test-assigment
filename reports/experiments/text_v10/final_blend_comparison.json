@@ -1,0 +1,90 @@
+{
+  "3": {
+    "baseline99": {
+      "reference_ndcg10": 0.3258776665005273,
+      "candidate_ndcg10": 0.32903817510989836,
+      "delta": 0.0031605086093710244,
+      "delta_95pct_paired_bootstrap": [
+        0.0007325097623809614,
+        0.005667655449251306
+      ],
+      "bootstrap_fraction_positive": 0.9962,
+      "active_searches": 5938,
+      "samples": 5000,
+      "seed": 42,
+      "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+    },
+    "trees_fullscan": {
+      "reference_ndcg10": 0.32863779229626616,
+      "candidate_ndcg10": 0.32903817510989836,
+      "delta": 0.0004003828136321651,
+      "delta_95pct_paired_bootstrap": [
+        -0.0014486868867672215,
+        0.002289572151416994
+      ],
+      "bootstrap_fraction_positive": 0.6598,
+      "active_searches": 5938,
+      "samples": 5000,
+      "seed": 42,
+      "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+    },
+    "user_trees_fullscan": {
+      "reference_ndcg10": 0.32949972242671455,
+      "candidate_ndcg10": 0.32903817510989836,
+      "delta": -0.0004615473168161532,
+      "delta_95pct_paired_bootstrap": [
+        -0.0022607721482088704,
+        0.0013881877362438202
+      ],
+      "bootstrap_fraction_positive": 0.3056,
+      "active_searches": 5938,
+      "samples": 5000,
+      "seed": 42,
+      "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+    }
+  },
+  "4": {
+    "baseline99": {
+      "reference_ndcg10": 0.35086728680516804,
+      "candidate_ndcg10": 0.35489625650417705,
+      "delta": 0.004028969699009063,
+      "delta_95pct_paired_bootstrap": [
+        0.0018588516210657265,
+        0.006165948271039925
+      ],
+      "bootstrap_fraction_positive": 1.0,
+      "active_searches": 6397,
+      "samples": 5000,
+      "seed": 42,
+      "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+    },
+    "trees_fullscan": {
+      "reference_ndcg10": 0.35386775333185827,
+      "candidate_ndcg10": 0.35489625650417705,
+      "delta": 0.0010285031723188552,
+      "delta_95pct_paired_bootstrap": [
+        -0.000663809994485786,
+        0.0027955794289078934
+      ],
+      "bootstrap_fraction_positive": 0.8844,
+      "active_searches": 6397,
+      "samples": 5000,
+      "seed": 42,
+      "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+    },
+    "user_trees_fullscan": {
+      "reference_ndcg10": 0.35456587656724287,
+      "candidate_ndcg10": 0.35489625650417705,
+      "delta": 0.0003303799369342381,
+      "delta_95pct_paired_bootstrap": [
+        -0.0013753306487030374,
+        0.0019241127754882116
+      ],
+      "bootstrap_fraction_positive": 0.6404,
+      "active_searches": 6397,
+      "samples": 5000,
+      "seed": 42,
+      "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+    }
+  }
+}

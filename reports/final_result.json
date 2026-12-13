@@ -1,52 +1,67 @@
 {
-  "selected": "catboost_reranker_v7",
-  "features": 99,
-  "trees": 643,
+  "selected": "catboost_user_trees_v12",
+  "features": 102,
+  "trees": 1311,
   "depth": 6,
   "seed": 42,
-  "platform_ndcg10": 0.3239369,
+  "platform_ndcg10": 0.32490152,
   "active_searches": 10466,
   "platform_record": "reports/platform_result.json",
-  "validation_record": "reports/validation_comparison.json",
+  "validation_record": "reports/experiments/text_v10/catboost_user_trees_v12.json",
   "selection_basis": "Highest observed platform score; aggregate difference is not a significance test.",
   "artifacts": {
     "model": {
-      "path": "models/catboost_reranker_v7_full.cbm",
-      "sha256": "e2246803c9eb885e51a3e097dd08d7256bc0fa0a83cb4eb979cdf3eb20cd4d58",
-      "bytes": 750708,
+      "path": "models/catboost_user_trees_v12_full.cbm",
+      "sha256": "2df38e38ef4d19b776ca4d742bfeafb13eeb5be1b01908332c33c0e091b60ba4",
+      "bytes": 1478228,
       "tracked": true
     },
-    "text_features": {
+    "bge_text_features": {
       "path": "models/reranker_v7_test_text.npz",
       "sha256": "d01ecbc622e3771ab1b1f5d915e4ea4106a8fb940c787c7859c0fb3ea40dbde4",
       "bytes": 2163996,
       "tracked": true
     },
+    "user_text_features": {
+      "path": "models/embedding_user_test_text.npz",
+      "sha256": "31952edff3fbea5daafb20884561122ccf0ae5babb2d9c8b3c03039b967f4ca1",
+      "bytes": 3134429,
+      "tracked": true
+    },
     "packed_submission": {
-      "path": "submission/catboost_reranker_v7-top10.txt",
-      "sha256": "2a565e88d4cc925f7619e16fd1f0e1c624261275927d60cb00337d798fd8a9a1",
-      "bytes": 262219,
+      "path": "submission/catboost_user_trees_v12-top10.txt",
+      "sha256": "0eed52230802b71fe709ae9dc28140c6216dded8142043d3419dccc8a484c892",
+      "bytes": 262259,
       "tracked": true
     },
     "local_csv": {
-      "path": "submission/catboost_reranker_v7.csv",
-      "sha256": "324cd51be6237090d49dfe02cb1b7635dcd4fa9249da8844c7be386a46618b96",
-      "bytes": 69757572,
+      "path": "submission/catboost_user_trees_v12.csv",
+      "sha256": "8d2eb2f8597bf13a66b2383030d351352b07e8061f690a47dd4e1478045daad4",
+      "bytes": 69699986,
       "tracked": false
     }
   },
   "backup": {
-    "model": "catboost_pctr_v5",
-    "platform_ndcg10": 0.31785663,
-    "model_path": "models/catboost_pctr_v5_full.cbm",
-    "model_sha256": "0336f83a740e08b6ac81438fbaeeb96954e5bea44839026ab0b2944363a2463d",
-    "packed_submission": "submission/catboost_pctr_v5-top10.txt",
-    "packed_sha256": "f5a5ec5692f7545954f8bb39994a99077b763cd87b962ca80eafedbd110f7e4c",
-    "local_csv": "submission/catboost_pctr_v5.csv",
-    "local_csv_sha256": "bc8d9eb5becba159b35d9fd9de4307ab9f20759fb7161a628943d725f81677e2"
+    "model": "catboost_reranker_v7",
+    "platform_ndcg10": 0.3239369,
+    "platform_record": "reports/platform_result_reranker_v7.json",
+    "model_path": "models/catboost_reranker_v7_full.cbm",
+    "model_sha256": "e2246803c9eb885e51a3e097dd08d7256bc0fa0a83cb4eb979cdf3eb20cd4d58",
+    "packed_submission": "submission/catboost_reranker_v7-top10.txt",
+    "packed_sha256": "2a565e88d4cc925f7619e16fd1f0e1c624261275927d60cb00337d798fd8a9a1"
   },
-  "known_user_submissions": 4,
-  "attempts_remaining_if_no_other_submissions": 3,
+  "known_user_submissions": 5,
+  "attempts_remaining_if_no_other_submissions": 2,
   "large_files_policy": "Generated CSV files exceed 50 MB and remain local/ignored; model, packed answer and compact text scores are tracked.",
-  "cluster_cleanup_record": "reports/server_cleanup.json"
+  "cluster_cleanup_record": "reports/experiments/text_v10/server_cleanup.json",
+  "verification_record": "reports/experiments/text_v10/catboost_user_trees_v12_verification.json",
+  "training_record": "reports/experiments/text_v10/catboost_user_trees_v12_training.json",
+  "frozen_encoders": {
+    "BAAI/bge-reranker-v2-m3": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "deepvk/USER-bge-m3": "0cc6cfe48e260fb0474c753087a69369e88709ae"
+  },
+  "gpu_dependencies": [
+    "reports/gpu_requirements.txt",
+    "reports/experiments/text_v10/gpu_requirements.txt"
+  ]
 }

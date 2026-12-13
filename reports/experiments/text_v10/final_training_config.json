@@ -1,0 +1,9 @@
+[
+  {
+    "name": "catboost_user_trees_v12",
+    "iterations": 1311,
+    "embeddings": [
+      "user"
+    ]
+  }
+]

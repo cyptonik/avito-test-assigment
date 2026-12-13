@@ -11,11 +11,14 @@ submission/*.txt
 # Generated CSVs exceed 50 MB: keep them locally, do not track them.
 !submission/catboost_pctr_v5-top10.txt
 !submission/catboost_reranker_v7-top10.txt
+!submission/catboost_user_trees_v12-top10.txt
 !models/
 models/*
 !models/catboost_pctr_v5_full.cbm
 !models/catboost_reranker_v7_full.cbm
 !models/reranker_v7_test_text.npz
+!models/catboost_user_trees_v12_full.cbm
+!models/embedding_user_test_text.npz
 reports/*_predictions.npz
 reports/experiments/**/*.log
 reports/experiments/**/*.lock

@@ -1,0 +1,78 @@
+{
+  "name": "catboost_user_trees_v12",
+  "platform_result": 0.32490152,
+  "reference_platform_ndcg10": 0.3239369,
+  "features": [
+    "user"
+  ],
+  "normalize_within_search": false,
+  "feature_generator_sha256": "9886aed5f81365bed88718ece418ccbde8bb8b265e1f04d39efcc7c8e3e9d59e",
+  "models": [
+    {
+      "path": "models/catboost_user_trees_v12_full.cbm",
+      "sha256": "2df38e38ef4d19b776ca4d742bfeafb13eeb5be1b01908332c33c0e091b60ba4",
+      "features": [
+        "user"
+      ],
+      "weight": 1.0
+    }
+  ],
+  "text_snapshot": {
+    "path": "models/embedding_user_test_text.npz",
+    "sha256": "31952edff3fbea5daafb20884561122ccf0ae5babb2d9c8b3c03039b967f4ca1"
+  },
+  "training_report": "reports/experiments/text_v10/catboost_user_trees_v12_training.json",
+  "validation": {
+    "3": {
+      "reference_ndcg10": 0.3258776665005273,
+      "candidate_ndcg10": 0.32949972242671455,
+      "delta": 0.0036220559261871776,
+      "delta_95pct_paired_bootstrap": [
+        0.0009554152461100995,
+        0.006342835996610388
+      ],
+      "bootstrap_fraction_positive": 0.9954,
+      "active_searches": 5938,
+      "samples": 5000,
+      "seed": 42,
+      "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift.",
+      "trees": 1311,
+      "training_seconds": 550.7197940088809,
+      "config": {
+        "name": "user_trees_fullscan",
+        "day": 3,
+        "embeddings": [
+          "user"
+        ],
+        "iterations": 1311,
+        "fixed": true
+      }
+    },
+    "4": {
+      "reference_ndcg10": 0.35086728680516804,
+      "candidate_ndcg10": 0.35456587656724287,
+      "delta": 0.003698589762074824,
+      "delta_95pct_paired_bootstrap": [
+        0.0012478607193448276,
+        0.006214913871813323
+      ],
+      "bootstrap_fraction_positive": 0.9978,
+      "active_searches": 6397,
+      "samples": 5000,
+      "seed": 42,
+      "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift.",
+      "trees": 1311,
+      "training_seconds": 837.1802049987018,
+      "config": {
+        "name": "user_trees_fullscan",
+        "day": 4,
+        "embeddings": [
+          "user"
+        ],
+        "iterations": 1500,
+        "fixed": true,
+        "choose_best_prefix": 643
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "stage": "heavy_gpu_artifacts_removed",
+  "removed": [
+    {
+      "path": "/home/i.saidov/avito-ranking-gpu-20261213/text-v10/model-user",
+      "logical_bytes": 1440525967
+    },
+    {
+      "path": "/home/i.saidov/avito-ranking-gpu-20261213/text-v10/model-e5",
+      "logical_bytes": 2261765144
+    },
+    {
+      "path": "/home/i.saidov/avito-ranking-gpu-20261213/text-v10/user_query.npy",
+      "logical_bytes": 58591360
+    },
+    {
+      "path": "/home/i.saidov/avito-ranking-gpu-20261213/text-v10/user_title.npy",
+      "logical_bytes": 2527174784
+    },
+    {
+      "path": "/home/i.saidov/avito-ranking-gpu-20261213/text-v10/e5_query.npy",
+      "logical_bytes": 58591360
+    },
+    {
+      "path": "/home/i.saidov/avito-ranking-gpu-20261213/text-v10/e5_title.npy",
+      "logical_bytes": 2527174784
+    }
+  ],
+  "timestamp": 1797183915.7792437
+}

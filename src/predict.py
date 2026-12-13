@@ -13,12 +13,20 @@ from global_features import prepare_global
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--variant', choices=['pctr_v5', 'reranker_v7'], default='reranker_v7')
+    parser.add_argument('--variant', choices=['pctr_v5', 'reranker_v7', 'user_trees_v12'],
+                        default='user_trees_v12')
     parser.add_argument('--model', type=Path)
     parser.add_argument('--output', type=Path,
                         default=ROOT / 'submission/reproduced.csv')
     parser.add_argument('--threads', type=int, default=4)
     args = parser.parse_args()
+    if args.variant == 'user_trees_v12':
+        if args.model is not None:
+            parser.error('user_trees_v12 uses the fingerprinted model in its bundle; omit --model')
+        from predict_text_candidate import predict
+        predict(ROOT / 'reports/experiments/text_v10/catboost_user_trees_v12.json',
+                args.output, args.threads)
+        return
     if args.output.exists():
         raise FileExistsError(args.output)
     args.output.parent.mkdir(parents=True, exist_ok=True)
