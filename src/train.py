@@ -35,7 +35,7 @@ def write_predictions(model, output, threads, extra=None):
     x, _, groups, info = load_cache('test')
     names = info['feature_names']
     if extra:
-        from global_features import load_model_features
+        from feature_cache import load_model_features
         x, names = load_model_features('test', extra, full=True)
     path = ROOT / 'cache/test/items.bin'
     items = np.memmap(path, mode='r', dtype='S24', shape=(len(x),))
@@ -65,6 +65,7 @@ def main():
     parser.add_argument('--depth', type=int, default=6)
     parser.add_argument('--learning-rate', type=float, default=0.07)
     parser.add_argument('--threads', type=int, default=4)
+    parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--validation-day', type=int, default=4)
     parser.add_argument('--extra', default=None)
     parser.add_argument('--fixed-iterations', action='store_true',
@@ -86,7 +87,7 @@ def main():
     x, y, groups, info = load_cache('train')
     names = info['feature_names']
     if args.extra:
-        from global_features import load_model_features
+        from feature_cache import load_model_features
         x, names = load_model_features('train', args.extra, args.validation_day, args.full)
     train_mask = np.ones(len(groups['sizes']), dtype=bool) if args.full else groups['days'] < args.validation_day
     if not train_mask.any():
@@ -109,7 +110,7 @@ def main():
     params = dict(iterations=args.iterations, depth=args.depth, learning_rate=args.learning_rate,
                   loss_function='YetiRank:mode=NDCG;top=10;dcg_type=Base;dcg_denominator=LogPosition',
                   eval_metric='NDCG:top=10;type=Base;denominator=LogPosition',
-                  random_seed=42, thread_count=args.threads, border_count=64, l2_leaf_reg=5,
+                  random_seed=args.seed, thread_count=args.threads, border_count=64, l2_leaf_reg=5,
                   max_ctr_complexity=1, used_ram_limit='1gb', allow_writing_files=False)
     model = CatBoostRanker(**params)
     start = time.monotonic()

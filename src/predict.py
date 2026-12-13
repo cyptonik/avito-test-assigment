@@ -13,8 +13,8 @@ from global_features import prepare_global
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', type=Path,
-                        default=ROOT / 'models/catboost_global_v4_full.cbm')
+    parser.add_argument('--variant', choices=['pctr_v5', 'global_v4'], default='pctr_v5')
+    parser.add_argument('--model', type=Path)
     parser.add_argument('--output', type=Path,
                         default=ROOT / 'submission/reproduced.csv')
     parser.add_argument('--threads', type=int, default=4)
@@ -25,9 +25,14 @@ def main():
     prepare('test')
     prepare_extra('test', 'lex_v2')
     prepare_global('test', 'global_v4_full')
+    extra = 'global_v4_full'
+    if args.variant == 'pctr_v5':
+        from pctr_features import prepare_pctr
+        extra = prepare_pctr('test')
     model = CatBoostRanker()
-    model.load_model(args.model)
-    write_predictions(model, args.output, args.threads, extra='global_v4_full')
+    model_path = args.model or ROOT / 'models' / f'catboost_{args.variant}_full.cbm'
+    model.load_model(model_path)
+    write_predictions(model, args.output, args.threads, extra=extra)
 
 
 if __name__ == '__main__':

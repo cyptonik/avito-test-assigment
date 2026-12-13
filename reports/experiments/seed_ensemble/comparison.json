@@ -1,0 +1,75 @@
+{
+  "experiment": "catboost_pctr_v5_ensemble3",
+  "seeds": [
+    42,
+    17,
+    2026
+  ],
+  "trees_per_model": 643,
+  "score_averaging": "Equal weights after within-search z-score normalization",
+  "days": {
+    "3": {
+      "vs_pctr_v5": {
+        "reference_ndcg10": 0.32448574578465816,
+        "candidate_ndcg10": 0.32511431445729594,
+        "delta": 0.0006285686726377548,
+        "delta_95pct_paired_bootstrap": [
+          -0.0010383203883553422,
+          0.0022911346132108617
+        ],
+        "bootstrap_fraction_positive": 0.7614,
+        "active_searches": 5938,
+        "samples": 5000,
+        "seed": 42,
+        "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+      },
+      "vs_global_v4": {
+        "reference_ndcg10": 0.3162321784602302,
+        "candidate_ndcg10": 0.32511431445729594,
+        "delta": 0.008882135997065704,
+        "delta_95pct_paired_bootstrap": [
+          0.006502384970799584,
+          0.011356395423228843
+        ],
+        "bootstrap_fraction_positive": 1.0,
+        "active_searches": 5938,
+        "samples": 5000,
+        "seed": 42,
+        "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+      }
+    },
+    "4": {
+      "vs_pctr_v5": {
+        "reference_ndcg10": 0.3473266475566906,
+        "candidate_ndcg10": 0.34822253318708696,
+        "delta": 0.000895885630396352,
+        "delta_95pct_paired_bootstrap": [
+          -0.0007089343434918956,
+          0.0025155817040062255
+        ],
+        "bootstrap_fraction_positive": 0.8684,
+        "active_searches": 6397,
+        "samples": 5000,
+        "seed": 42,
+        "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+      },
+      "vs_global_v4": {
+        "reference_ndcg10": 0.33457358741168175,
+        "candidate_ndcg10": 0.34822253318708696,
+        "delta": 0.013648945775405303,
+        "delta_95pct_paired_bootstrap": [
+          0.010510051420502382,
+          0.01675093797512198
+        ],
+        "bootstrap_fraction_positive": 1.0,
+        "active_searches": 6397,
+        "samples": 5000,
+        "seed": 42,
+        "note": "Conditional search bootstrap; excludes model selection, user/query dependence and temporal shift."
+      }
+    }
+  },
+  "submission_threshold_vs_pctr_v5": 0.002,
+  "note": "Both days already exposed to model selection; batch pctr features retain later impressions.",
+  "eligible_for_submission": false
+}

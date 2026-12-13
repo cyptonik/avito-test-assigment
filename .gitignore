@@ -9,8 +9,15 @@ submission/*.csv
 submission/*.txt
 !submission/catboost_global_v4.csv
 !submission/catboost_global_v4-top10.txt
+!submission/catboost_pctr_v5.csv
+!submission/catboost_pctr_v5-top10.txt
 !models/
 models/*
 !models/catboost_global_v4_full.cbm
+!models/catboost_pctr_v5_full.cbm
 reports/*_predictions.npz
+reports/experiments/**/*.log
+reports/experiments/**/*.lock
+reports/experiments/**/process.json
+reports/experiments/**/*_predictions.npz
 
